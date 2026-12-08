@@ -3,7 +3,7 @@ const personalImg = "https://plum-atomic-lemur-391.mypinata.cloud/ipfs/bafybeiaw
 import posts from './postsData';
 import { Link } from 'react-router-dom';
 import { FaDownload } from 'react-icons/fa';
-import resumePdf from './docs/Resume.pdf';
+import resumePdf from './docs/Victor_Garcia_Resume.pdf';
 
 const Home = () => {
     return (
