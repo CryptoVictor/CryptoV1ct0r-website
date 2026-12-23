@@ -15,7 +15,7 @@ const translations = {
     home: 'Início',
     blog: 'Blog',
     tagline: 'Pesquisador em Computação Quântica @ Inteli',
-    downloadResume: 'Baixar currículo (em inglês)',
+    downloadResume: 'Baixar currículo',
     lightMode: 'Mudar para o modo claro',
     darkMode: 'Mudar para o modo escuro',
     language: 'Idioma',
