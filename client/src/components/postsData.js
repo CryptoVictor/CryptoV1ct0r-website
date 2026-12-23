@@ -1,6 +1,33 @@
 // Exporte um array de objetos, cada um representando um post
 const posts = [
   {
+    id: "post-5",
+    title: "The End of 2026 and the Lord of Time",
+    subtitle: "A thank you to 2026, and what I felt while reading \"O Senhor do Tempo\" (The Lord of Time) by Gabriel Risso de Britto.",
+    date: "23/12/2026",
+    author: "CryptoVictor",
+    image: "https://plum-atomic-lemur-391.mypinata.cloud/ipfs/bafkreidyfihz5uo3xozomfgj7wpy2jtqeot6467ppdaesipa77q4zwaxte",
+    content: [
+      `2026 is coming to an end, and all I can say is: what a surreal year. It was truly incredible to have lived it, with so many experiences, and I am really happy about all of it. I don't want to go on for too long. To be quite honest, I am writing this post mostly to thank this year and prepare the ground for 2027. Big things are coming, and whatever I feel like sharing, I will certainly share on this blog too. But to wrap up, I would like to give a brief view of what I felt while reading "O Senhor do Tempo" (The Lord of Time) by Gabriel Risso de Britto, founder of Instituto Aya Sol.`,
+
+      `I was given the book as a gift right after a personal spiritual journey, and I was curious. I admit I am still quite curious about the second book, "Entre o Silêncio e a Verdade" (Between Silence and Truth), and I can hardly wait to read it. But about "O Senhor do Tempo": it is a short but extremely dense book, hard to understand because it is written as poetry. It talks about something I am still slowly digesting, something that this year and my own life have shown me as a big puzzle. I will read it again and again to understand it better.`,
+
+      `But you know, I have never talked this much about my emotions or feelings in public on the internet. Yes, I have talked about them a lot in person, because that is how I like to express myself, but I will try experimenting with it here too, this time trying to write only for myself.`,
+
+      `Over the course of my life I did have some romantic experiences, most of them a little traumatic, I would say. But you know, all of them taught me something, and even after they were gone, they keep teaching me every day. Today I am grateful that none of them worked out, and that I tried exactly the way I tried. Yes, I could have been better. I could have not done some things for which I would even like, one day, to offer my sincere apologies. But you know, doing that is such a big anachronism, because I could never have known, and with what I knew at that exact moment, I thought what happened was fair. To this day, some things still leave me with doubts.`,
+
+      `But I think what I understood most is that it really doesn't matter much what your rational self wants when it comes to love life. It kind of just happens, there is not much to say. It doesn't ask when to come, or what is going to happen, or anything. It just comes, without knocking on the door. That is why it captivated me that the book is called "O Senhor do Tempo". Some would say it is about God, and I agree, but, exactly as the book says, it is not because he controls time or anything like that, but because he works in a way that delivers in the right measure, with time.`,
+
+      `You know, today I really see that I could not have become who I am, and be proud of myself, if it weren't for these past experiences. One of the lines that struck me the most was that none of the people I fell in love with were really the destination, only the path, and they needed to exist, they needed to happen. Of course, I even believe some of them had greater reasons to happen, connected to spirituality, but even if there were none, they would still be important for my growth, and I am just grateful that everything was the way it was.`,
+
+      `Of course, the story is not over yet. I am 19 years old, even though I sometimes feel much older, but I know that a lot is still to come, as long as I don't die, especially because I want that too. Of course, the great "Lord of Time" will not give me what I want at the moment I want it, but I know that being open is indeed a step in that direction.`,
+
+      `Anyway, it is hard to write this without exposing too much, since it is a very personal subject, but it truly awakened these feelings in me while I was reading "O Senhor do Tempo". It really is profound, and beautiful in the end.`,
+
+      `Well, I think that's it. I say goodbye to this year with gratitude and hope for the best in 2027. Thank you very much, and happy holidays, everyone!`
+    ]
+  },
+  {
     id: "post-4",
     title: "Meditations by Marcus Aurelius – Reflections After Reading",
     subtitle: "Reflecting on how reading Meditations by Marcus Aurelius expanded my understanding of Stoicism, self-discipline, and the way we deal with adversity in everyday life.",

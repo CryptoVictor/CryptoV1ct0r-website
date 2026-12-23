@@ -1,8 +1,10 @@
 import React from 'react';
-import posts from './postsData';
+import { usePosts } from '../contexts/LanguageContext';
 import { Link } from 'react-router-dom';
 
 const Blog = () => {
+    const posts = usePosts();
+
     return (
         <div>
             <div className="projects-container">

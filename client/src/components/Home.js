@@ -1,11 +1,14 @@
 import React from 'react';
 const personalImg = "https://plum-atomic-lemur-391.mypinata.cloud/ipfs/bafybeiawz2ml5i55rs634cqtmghp7qb32ginxzffzsxx46fmthwpqunay4";
-import posts from './postsData';
+import { useLanguage, usePosts } from '../contexts/LanguageContext';
 import { Link } from 'react-router-dom';
 import { FaDownload } from 'react-icons/fa';
 import resumePdf from './docs/Victor_Garcia_Resume.pdf';
 
 const Home = () => {
+    const { t } = useLanguage();
+    const posts = usePosts();
+
     return (
             <div>
                 <div className="member-container">
@@ -13,15 +16,14 @@ const Home = () => {
                         <img src={personalImg} className="imagem-circular"/>
                         <center>
                             <h3 className="fontezao3cor">CryptoVictor</h3>
-                            <h4>Quantum Computing Researcher @ Inteli</h4>
-                            <a href={resumePdf} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 12, color: 'var(--text-secondary)', fontSize: '0.95rem', textDecoration: 'none' }}>
+                            <h4>{t.tagline}</h4>
+                            <a href={resumePdf} title={t.downloadResume} aria-label={t.downloadResume} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 12, color: 'var(--text-secondary)', fontSize: '0.95rem', textDecoration: 'none' }}>
                                 <FaDownload size={14} />
                             </a>
                         </center>
                     </div>
                 </div>
                 <br/>
-                <hr className="line2"></hr>
                 <div className="projects-container">
                     {posts.slice(0, 2).map(post => (
                       <Link to={`/${post.id}`} className="post-link" key={post.id}>

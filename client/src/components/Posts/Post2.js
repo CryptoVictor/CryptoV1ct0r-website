@@ -1,12 +1,13 @@
 import React from 'react';
-import posts from '../postsData';
+import { useLanguage, usePosts } from '../../contexts/LanguageContext';
 import GoogleAd from '../GoogleAd';
 
 const Post2 = () => {
-    const post = posts.find(p => p.id === "post-2");
+    const { t } = useLanguage();
+    const post = usePosts().find(p => p.id === "post-2");
     
     if (!post) {
-        return <div>Post não encontrado</div>;
+        return <div>{t.postNotFound}</div>;
     }
 
     return (

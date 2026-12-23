@@ -1,11 +1,12 @@
 import React from 'react';
-import posts from '../postsData';
+import { useLanguage, usePosts } from '../../contexts/LanguageContext';
 import GoogleAd from '../GoogleAd';
 
-const post = posts.find(p => p.id === 'post-1');
-
 const Post1 = () => {
-  if (!post) return <div>Post not found.</div>;
+  const { t } = useLanguage();
+  const post = usePosts().find(p => p.id === 'post-1');
+
+  if (!post) return <div>{t.postNotFound}</div>;
   return (
     <div>
       <div className="img-blogzin">
@@ -14,7 +15,7 @@ const Post1 = () => {
       <div>
         <h1 className="titulo">{post.title}</h1>
         <h3 className="subtitulo">{post.subtitle}</h3>
-        <h5 className="details">By {post.author} | {post.date}</h5>
+        <h5 className="details">{t.by} {post.author} | {post.date}</h5>
       </div>
       <br/>
       <center>
