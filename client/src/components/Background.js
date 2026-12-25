@@ -1,14 +1,11 @@
-import React, { useEffect, useRef } from 'react';
-import { useDarkMode } from '../contexts/DarkModeContext';
-
+// The universe behind the opening of the home page
 const TAU = Math.PI * 2;
 const PHI = (1 + Math.sqrt(5)) / 2;
-const FRAME_MS = 1000 / 30;
 const CONTENT_WIDTH = 780; // reading column, kept dimmer than the margins
 const FOOTER_HEIGHT = 100;
 const MORPH_SECONDS = 14; // how long each shape stays before the next one
 
-const PALETTES = {
+export const PALETTES = {
   dark: { ink: '#c9d1ff', accent: '#7c8aff', warm: '#ffc46b', cool: '#5fd4e6', alpha: 1 },
   light: { ink: '#39407a', accent: '#3545f4', warm: '#c26a00', cool: '#00809a', alpha: 0.85 }
 };
@@ -234,7 +231,7 @@ const FORMULA_ROWS = [0.11, 0.395, 0.7];
 
 /* ---------- scene ---------- */
 
-const createScene = () => {
+export const createScene = () => {
   const stars = Array.from({ length: 170 }, () => ({
     x: Math.random(),
     y: Math.random(),
@@ -337,70 +334,3 @@ const createScene = () => {
 
   return { resize, draw };
 };
-
-const Background = () => {
-  const { isDarkMode } = useDarkMode();
-  const canvasRef = useRef(null);
-  const paletteRef = useRef(null);
-  const redrawRef = useRef(null);
-  paletteRef.current = isDarkMode ? PALETTES.dark : PALETTES.light;
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    const scene = createScene();
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    let last = 0;
-    let time = 5;
-
-    const render = dt => {
-      time += dt;
-      scene.draw(ctx, time, dt, paletteRef.current);
-    };
-
-    const loop = now => {
-      frame = requestAnimationFrame(loop);
-      const elapsed = now - last;
-      if (elapsed < FRAME_MS - 2) return;
-      last = now;
-      render(Math.min(elapsed / 1000, 0.1));
-    };
-
-    // Stays still for people who asked their system for less motion
-    const start = () => {
-      cancelAnimationFrame(frame);
-      if (reducedMotion.matches) render(0);
-      else frame = requestAnimationFrame(loop);
-    };
-
-    const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const { clientWidth: w, clientHeight: h } = canvas;
-      canvas.width = w * ratio;
-      canvas.height = h * ratio;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      scene.resize(w, h);
-      render(0);
-    };
-
-    redrawRef.current = () => render(0);
-    resize();
-    start();
-    window.addEventListener('resize', resize);
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', start);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('resize', resize);
-      if (reducedMotion.removeEventListener) reducedMotion.removeEventListener('change', start);
-    };
-  }, []);
-
-  useEffect(() => {
-    redrawRef.current();
-  }, [isDarkMode]);
-
-  return <canvas ref={canvasRef} className="space-background" aria-hidden="true" />;
-};
-
-export default Background;

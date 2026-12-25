@@ -1,18 +1,16 @@
 import React, { Component } from 'react';
-import { Routes, Route, Link, NavLink } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { FaLinkedin, FaGithub, FaInstagram, FaYoutube, FaGraduationCap, FaMoon, FaSun } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { DarkModeProvider, useDarkMode } from '../contexts/DarkModeContext';
 import { LanguageProvider, useLanguage } from '../contexts/LanguageContext';
-import Background from './Background';
 import Header from './Header';
 import Home from './Home';
+import Projects from './Projects';
+import Publications from './Publications';
 import Blog from './Blog';
-import Post1 from './Posts/Post1';
-import Post2 from './Posts/Post2';
-import Post3 from './Posts/Post3';
-import Post4 from './Posts/Post4';
-import Post5 from './Posts/Post5';
+import About from './About';
+import Post from './Post';
 
 
 const AppContent = () => {
@@ -20,17 +18,15 @@ const AppContent = () => {
 
     return (
         <div className="app-container">
-            <Background />
             <Header />
             <div className="appzin">
                 <Routes>
                     <Route path="/" element={<Home/>}/>
+                    <Route path="/projects" element={<Projects/>}/>
+                    <Route path="/publications" element={<Publications/>}/>
                     <Route path="/blog" element={<Blog/>}/>
-                    <Route path="/post-1" element={<Post1/>}/>
-                    <Route path="/post-2" element={<Post2/>}/>
-                    <Route path="/post-3" element={<Post3/>}/>
-                    <Route path="/post-4" element={<Post4/>}/>
-                    <Route path="/post-5" element={<Post5/>}/>
+                    <Route path="/about" element={<About/>}/>
+                    <Route path="/:postId" element={<Post/>}/>
                 </Routes>
             </div>
             <footer className="footer">

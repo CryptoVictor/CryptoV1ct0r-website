@@ -1,29 +1,40 @@
-import React from 'react';
-import { usePosts } from '../contexts/LanguageContext';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { FaArrowRight } from 'react-icons/fa';
+import { useLanguage, usePosts } from '../contexts/LanguageContext';
+import Showcase from './Showcase';
+import { themeOf } from './postThemes';
+import postsData from './postsData';
+
+const scenes = Object.fromEntries(postsData.map(({ id }) => [id, themeOf(id).scene]));
 
 const Blog = () => {
-    const posts = usePosts();
+  const { language, t } = useLanguage();
+  const posts = usePosts();
+  const items = useMemo(() => posts.map(post => ({ ...post, ...themeOf(post.id) })), [language]);
 
-    return (
-        <div>
-            <div className="projects-container">
-                <br/>
-                {posts.map(post => (
-                  <Link to={`/${post.id}`} className="post-link" key={post.id}>
-                    <div className="project-card">
-                      <img src={post.image} className="project-logo" alt={post.title} />
-                      <div className="post-content-2">
-                        <h3 className="post-title-2">{post.title}</h3>
-                        <p className="post-description-2">{post.subtitle}</p>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-                <br/>
-            </div>
-        </div>
-    );
-}
+  return (
+    <Showcase
+      items={items}
+      scenes={scenes}
+      label={t.blog}
+      renderVisual={post => (
+        <Link to={`/${post.id}`} className="showcase-visual home-cover">
+          <img src={post.image} alt={post.title} />
+        </Link>
+      )}
+      renderText={post => (
+        <>
+          <p className="showcase-meta">{post.date}</p>
+          <h2 className="paper-title blog-title">{post.title}</h2>
+          <p>{post.subtitle}</p>
+          <p className="home-actions">
+            <Link className="paper-button" to={`/${post.id}`}>{t.readPost} <FaArrowRight size={12} /></Link>
+          </p>
+        </>
+      )}
+    />
+  );
+};
 
 export default Blog;
