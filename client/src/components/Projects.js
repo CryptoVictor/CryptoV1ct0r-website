@@ -1,4 +1,5 @@
 import React from 'react';
+import { FaGithub, FaGitlab } from 'react-icons/fa';
 import { useLanguage } from '../contexts/LanguageContext';
 import Showcase from './Showcase';
 import projects from './projectsData';
@@ -22,6 +23,13 @@ const Projects = () => {
           <h2>{project.title}</h2>
           <p className="showcase-meta"><strong>{project.partner}</strong> • {project[language].period}</p>
           {project[language].description.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {project.repo && (
+            <p className="home-actions">
+              <a className="paper-button" href={project.repo} target="_blank" rel="noopener noreferrer">
+                {project.repo.includes('gitlab.com') ? <FaGitlab /> : <FaGithub />} {t.seeRepo}
+              </a>
+            </p>
+          )}
         </>
       )}
     />

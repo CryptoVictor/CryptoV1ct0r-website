@@ -153,7 +153,7 @@ const nofeeling = (ctx, w, h, t, c, a) => {
 };
 
 // Rails rushing towards the viewer, with radio waves over the horizon
-const iotrain = (ctx, w, h, t, c, a) => {
+const argos = (ctx, w, h, t, c, a) => {
   const x = w * 0.27;
   const horizon = h * 0.3;
   const spread = Math.max(w * 0.42, 260);
@@ -168,11 +168,24 @@ const iotrain = (ctx, w, h, t, c, a) => {
     const p = wrap(t * 0.28 + i / 5, 1);
     [0, Math.PI].forEach(side => ring(ctx, x, horizon, 30 + p * w * 0.45, c.accent, a * 0.6 * (1 - p), 3, side - 0.5, side + 0.5));
   }
-  for (let i = 0; i < 16; i++) {
+  // The eyes of Argos: they blink one at a time and follow the train
+  for (let i = 0; i < 18; i++) {
     const px = random(i) * w;
     const py = random(i + 30) * h * 0.8;
-    const on = Math.sin(t * 2 + i * 1.7) > 0.3;
-    disc(ctx, px, py, 3, on ? c.accent : c.text, a * (on ? 0.9 : 0.25));
+    const size = 14 + random(i + 60) * 12;
+    const blink = wrap(t * 0.16 + random(i + 90), 1);
+    const open = blink < 0.08 ? Math.abs(blink - 0.04) / 0.04 : 1;
+    const lid = size * 0.6 * open;
+    const aim = Math.atan2(horizon - py, x - px);
+    ctx.beginPath();
+    ctx.moveTo(px - size, py);
+    ctx.quadraticCurveTo(px, py - lid * 2, px + size, py);
+    ctx.quadraticCurveTo(px, py + lid * 2, px - size, py);
+    ctx.strokeStyle = c.text;
+    ctx.globalAlpha = a * 0.6;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    if (open > 0.4) disc(ctx, px + Math.cos(aim) * size * 0.25, py + Math.sin(aim) * size * 0.15, size * 0.32, c.accent, a * 0.9);
   }
 };
 
@@ -268,4 +281,4 @@ const workxp = (ctx, w, h, t, c, a) => {
   }
 };
 
-export default { baymax, viewshow, pangolim, nofeeling, iotrain, finsight, diana, workxp };
+export default { baymax, viewshow, pangolim, nofeeling, argos, finsight, diana, workxp };

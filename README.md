@@ -65,7 +65,7 @@ Everything is in `client/src`.
 2. Add the Portuguese version to `components/postsDataPt.js` with the same id. Without it, the post is shown in English.
 3. Optional: give it its own colors and background in `components/postThemes.js`.
 
-**A project:** add it to `components/projectsData.js`, its image to `components/imgs/projects`, and a background with the same id to `components/projectScenes.js`.
+**A project:** add it to `components/projectsData.js`, its image to `components/imgs/projects`, and a background with the same id to `components/projectScenes.js`. With a `repo` link, the page shows a button to the code.
 
 **A publication:** add it to `components/publicationsData.js` and a background with the same id to `components/publicationScenes.js`.
 

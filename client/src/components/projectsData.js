@@ -1,4 +1,5 @@
 // Cada projeto muda as cores do site inteiro enquanto está na tela.
+// `repo` é o link do código, e o botão só aparece quando ele existe.
 // `plate` é o fundo da imagem; `fit: 'cover'` faz a imagem ocupar o quadro todo.
 const projects = [
   {
@@ -80,6 +81,7 @@ const projects = [
     id: 'nofeeling',
     title: 'NoFeeling',
     partner: 'Suzano',
+    repo: 'https://gitlab.com/intelilabs/2026-1a/t15/g06',
     image: require('./imgs/projects/nofeeling.jpeg'),
     plate: '#ffffff',
     dark: { bg: '#06281a', text: '#effff5', muted: '#a5cdb6', accent: '#35d687' },
@@ -102,24 +104,25 @@ const projects = [
     }
   },
   {
-    id: 'iotrain',
-    title: 'IoTrain',
+    id: 'argos',
+    title: 'Argos',
     partner: 'TIC Trens',
-    image: require('./imgs/projects/iotrain.jpeg'),
+    repo: 'https://github.com/InteliProjects/2025-2B-T18-IN04-G02',
+    image: require('./imgs/projects/argos.jpeg'),
     plate: '#ffffff',
     dark: { bg: '#14181c', text: '#f4f7fa', muted: '#a9b4bf', accent: '#ffc93c' },
     light: { bg: '#e4e8ec', text: '#14181b', muted: '#505b65', accent: '#7a5200' },
     en: {
       period: 'Oct 2025 – Dec 2025',
       description: [
-        `IoTrain is an IoT-based security and monitoring project developed in partnership with TIC Trens, designed to support the evolution of safety systems used in real railway operations.`,
+        `Argos is an IoT-based security and monitoring project developed in partnership with TIC Trens, designed to support the evolution of safety systems used in real railway operations. It is named after the many-eyed giant of Greek mythology, the watchman who sees everything.`,
         `The project focuses on creating a technological foundation for monitoring, access control, and operational safety in restricted railway environments.`
       ]
     },
     pt: {
       period: 'Out 2025 – Dez 2025',
       description: [
-        `O IoTrain é um projeto de segurança e monitoramento baseado em IoT, desenvolvido em parceria com a TIC Trens e pensado para apoiar a evolução dos sistemas de segurança usados em operações ferroviárias reais.`,
+        `O Argos é um projeto de segurança e monitoramento baseado em IoT, desenvolvido em parceria com a TIC Trens e pensado para apoiar a evolução dos sistemas de segurança usados em operações ferroviárias reais. O nome vem do gigante de muitos olhos da mitologia grega, o vigia que tudo vê.`,
         `O projeto se concentra em criar uma base tecnológica para monitoramento, controle de acesso e segurança operacional em ambientes ferroviários restritos.`
       ]
     }
@@ -128,6 +131,7 @@ const projects = [
     id: 'finsight',
     title: 'FinSight',
     partner: 'Finnet',
+    repo: 'https://github.com/InteliProjects/2025-2A-T18-IN03-G05',
     image: require('./imgs/projects/finsight.jpeg'),
     plate: '#ffffff',
     dark: { bg: '#0a2a42', text: '#eef7ff', muted: '#a8c5da', accent: '#5cc2f5' },
@@ -151,6 +155,7 @@ const projects = [
     id: 'diana',
     title: 'Diana',
     partner: "St. Paul's School",
+    repo: 'https://github.com/InteliProjects/2025-1B-T18-IN02-G02',
     image: require('./imgs/projects/diana.png'),
     plate: '#8a1f48',
     dark: { bg: '#420f24', text: '#fff3f5', muted: '#e2b3c1', accent: '#f5c65b' },
@@ -174,6 +179,7 @@ const projects = [
     id: 'workxp',
     title: 'Work XP',
     partner: 'Vivo',
+    repo: 'https://github.com/InteliProjects/2025-1A-T18-IN01-G02',
     image: require('./imgs/projects/workxp.png'),
     plate: '#b44fd6',
     dark: { bg: '#2b0040', text: '#fbf0ff', muted: '#d3addf', accent: '#ff9bf2' },
