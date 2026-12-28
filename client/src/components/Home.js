@@ -1,10 +1,8 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from './Link';
 import { FaArrowRight, FaDownload } from './icons';
-import { useDarkMode } from '../contexts/DarkModeContext';
 import { useLanguage, usePosts } from '../contexts/LanguageContext';
 import DecryptText from './DecryptText';
-import Unlock from './Unlock';
 import Showcase from './Showcase';
 import { homeColors } from './homeColors';
 import profile from './profile';
@@ -18,8 +16,10 @@ import resumes from './resumes';
 const paper = publications[0];
 const jobs = experience.filter(({ entries }) => !entries);
 
-// The opening plays once per visit, and never for people who asked for less motion
-let opened = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// State of the opening (Unlock.js), which the HTML plays before React arrives:
+// "closed", "unlocking" while the doors move, and then "unlocked". Other pages have none.
+const openingState = () => (typeof document === 'undefined' ? null : document.documentElement.getAttribute('data-opening'));
+let firstVisit = true;
 
 // One screen per part of the site, each with its own colors
 const createItems = t => [
@@ -55,14 +55,25 @@ const Home = () => {
   const [post] = usePosts();
   const items = useMemo(() => createItems(t), [t]);
   const resume = resumes[language];
-  const { isDarkMode } = useDarkMode();
-  const [showUnlock, setShowUnlock] = useState(!opened);
-  const [unlocked, setUnlocked] = useState(opened);
-  const handleOpen = useCallback(() => {
-    opened = true;
-    setUnlocked(true);
+  // If the doors opened before React arrived, the name is already on the screen and stays as it is
+  const [seen] = useState(() => firstVisit && ['unlocking', 'unlocked'].includes(openingState()));
+  const [typing, setTyping] = useState(() => openingState() !== 'closed');
+  const [paused, setPaused] = useState(() => ['closed', 'unlocking'].includes(openingState()));
+
+  useEffect(() => {
+    firstVisit = false;
+    const update = () => {
+      setTyping(openingState() !== 'closed');
+      setPaused(openingState() !== 'unlocked');
+    };
+    if (paused) update(); // it may have moved on since the first render
+    window.addEventListener('unlocking', update);
+    window.addEventListener('unlocked', update);
+    return () => {
+      window.removeEventListener('unlocking', update);
+      window.removeEventListener('unlocked', update);
+    };
   }, []);
-  const handleDone = useCallback(() => setShowUnlock(false), []);
 
   const visuals = {
     intro: () => null,
@@ -101,7 +112,7 @@ const Home = () => {
     intro: () => (
       <>
         <p className="home-prompt" aria-hidden="true">$ whoami</p>
-        <h1><DecryptText text="CryptoVictor" start={unlocked} /></h1>
+        <h1><DecryptText text="CryptoVictor" start={typing} instant={seen} /></h1>
         <p className="home-name">{profile.name}</p>
         <p className="home-actions">
           <a className="paper-button outline" href={resume.file} download={resume.name} title={t.downloadResume}>{t.resume} <FaDownload size={12} /></a>
@@ -144,19 +155,15 @@ const Home = () => {
   };
 
   return (
-    <>
-      {showUnlock && (
-        <Unlock colors={items[0][isDarkMode ? 'dark' : 'light']} onOpen={handleOpen} onDone={handleDone} />
-      )}
-      <Showcase
-        items={items}
-        scenes={scenes}
-        label={t.home}
-        showCount={false}
-        renderVisual={({ id }) => visuals[id]()}
-        renderText={({ id }) => texts[id]()}
-      />
-    </>
+    <Showcase
+      items={items}
+      scenes={scenes}
+      label={t.home}
+      showCount={false}
+      paused={paused} // nobody sees it behind the doors
+      renderVisual={({ id }) => visuals[id]()}
+      renderText={({ id }) => texts[id]()}
+    />
   );
 };
 

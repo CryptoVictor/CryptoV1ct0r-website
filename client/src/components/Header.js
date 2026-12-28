@@ -12,6 +12,23 @@ const Header = () => {
   const { pathname } = useLocation();
   const menuRef = useRef(null);
   const [marker, setMarker] = useState(null);
+  const headerRef = useRef(null);
+  const [isOpen, setIsOpen] = useState(false); // the panel of small screens
+
+  useEffect(() => setIsOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const close = event => {
+      if (event.key === 'Escape' || (event.type === 'pointerdown' && !headerRef.current.contains(event.target))) setIsOpen(false);
+    };
+    window.addEventListener('keydown', close);
+    window.addEventListener('pointerdown', close);
+    return () => {
+      window.removeEventListener('keydown', close);
+      window.removeEventListener('pointerdown', close);
+    };
+  }, [isOpen]);
 
   // Slides the marker under the active tab; the posts belong to the blog
   useEffect(() => {
@@ -26,9 +43,9 @@ const Header = () => {
   }, [pathname, language]);
 
   return (
-    <div className="header">
+    <div className="header" ref={headerRef}>
       <Link className="header-brand" to="/">&gt;_ CryptoVictor</Link>
-      <nav className="menu" ref={menuRef}>
+      <nav id="menu" className={`menu${isOpen ? ' open' : ''}`} ref={menuRef} onClick={() => setIsOpen(false)}>
         {marker && <span className="menu-marker" style={{ transform: `translateX(${marker.left}px)`, width: marker.width }} />}
         <NavLink className="normal-link" to="/" end>{t.home}</NavLink>
         <NavLink className="normal-link" to="/experience">{t.experience}</NavLink>
@@ -46,6 +63,9 @@ const Header = () => {
           aria-label={isDarkMode ? t.lightMode : t.darkMode}
         >
           {isDarkMode ? <FaSun /> : <FaMoon />}
+        </button>
+        <button className="menu-button" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen} aria-controls="menu" aria-label={t.menu}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={isOpen ? 'M5 5 19 19M19 5 5 19' : 'M3 6H21M3 12H21M3 18H21'} /></svg>
         </button>
       </div>
     </div>

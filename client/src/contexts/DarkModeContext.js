@@ -14,16 +14,16 @@ export const DarkModeProvider = ({ children }) => {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false; // building the HTML
     // Check localStorage first, then system preference
-    const saved = localStorage.getItem('darkMode');
-    if (saved !== null) {
-      return JSON.parse(saved);
-    }
+    try {
+      const saved = localStorage.getItem('darkMode');
+      if (saved !== null) return JSON.parse(saved);
+    } catch (e) { /* storage blocked */ }
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
   useEffect(() => {
     // Save to localStorage
-    localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
+    try { localStorage.setItem('darkMode', JSON.stringify(isDarkMode)); } catch (e) { /* storage blocked */ }
     
     // Apply dark mode class to document
     if (isDarkMode) {

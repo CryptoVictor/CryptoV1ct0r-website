@@ -49,7 +49,9 @@ const translations = {
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
     language: 'Language',
-    pageNotFound: 'Page not found.',
+    menu: 'Menu',
+    pageNotFound: 'Page not found',
+    pageNotFoundText: 'The chain breaks here: there is no block at this address. The link may be old or mistyped.',
     backHome: 'Back to the home page',
     rights: 'All rights reserved.'
   },
@@ -103,7 +105,9 @@ const translations = {
     lightMode: 'Mudar para o modo claro',
     darkMode: 'Mudar para o modo escuro',
     language: 'Idioma',
-    pageNotFound: 'Página não encontrada.',
+    menu: 'Menu',
+    pageNotFound: 'Página não encontrada',
+    pageNotFoundText: 'A corrente quebra aqui: não existe bloco neste endereço. O link pode ser antigo ou ter um erro.',
     backHome: 'Voltar para o início',
     rights: 'Todos os direitos reservados.'
   }

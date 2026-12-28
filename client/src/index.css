@@ -366,22 +366,6 @@ a:hover {
   border-color: var(--accent-primary);
 }
 
-/* Em telas estreitas o menu vai para uma segunda linha, centralizado */
-@media (max-width: 760px) {
-  .header {
-    grid-template-columns: 1fr;
-    row-gap: 2px;
-  }
-  .header .menu {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .header-actions {
-    grid-column: 1;
-    grid-row: 1;
-  }
-}
-
 /* Responsividade extra */
 @media (max-width: 900px) {
   .project-card, .post-block {
@@ -837,28 +821,6 @@ a:hover {
   opacity: 0.3;
 }
 
-@media (max-width: 760px) {
-  .header {
-    row-gap: 8px;
-    padding: 8px 8px 10px;
-  }
-  .header .menu {
-    justify-self: center;
-    gap: 0;
-  }
-  .header .menu a {
-    padding: 6px 9px;
-    font-size: 12.5px;
-  }
-}
-
-@media (max-width: 380px) {
-  .header .menu a {
-    padding: 6px 7px;
-    font-size: 12px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .menu-marker {
     transition: none;
@@ -866,7 +828,7 @@ a:hover {
 }
 
 /* Abas mais discretas; o menu mantém os 76px de que as telas cheias dependem */
-@media (min-width: 761px) {
+@media (min-width: 901px) and (min-height: 501px) {
   .header {
     min-height: 76px;
   }
@@ -876,98 +838,187 @@ a:hover {
   }
 }
 
-@media (max-width: 760px) {
-  .header .menu a {
-    font-size: 11.5px;
-  }
+.header .header-brand,
+.menu-button {
+  display: none;
 }
 
-/* Celular: o rodapé fica no fim da página e, ao rolar, só as abas seguem no topo */
-@media (max-width: 760px) {
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+/* Celular em pé ou deitado, e tablet: uma barra baixa no topo, com o menu num painel
+   de botões grandes, e o rodapé no fim da página */
+@media (max-width: 900px), (max-height: 500px) {
   .header {
-    top: -42px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: 56px;
+    box-sizing: border-box;
+    padding: 0 12px 0 16px;
   }
+  .header .header-brand {
+    display: block;
+    grid-column: 1;
+    justify-self: start;
+    padding: 10px 0;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text-primary) !important;
+    background: transparent !important;
+  }
+  .header-actions {
+    grid-column: 2;
+    gap: 2px;
+  }
+  .language-toggle {
+    gap: 0;
+  }
+  .header a.flag-button {
+    align-items: center;
+    height: 40px;
+    padding: 0 5px;
+    border: none !important;
+  }
+  .flag-button svg {
+    width: 26px;
+    height: 18px;
+  }
+  .header a.flag-button.active {
+    border: none !important;
+  }
+  .flag-button.active svg {
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-primary);
+  }
+  .theme-toggle,
+  .menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    font-size: 17px;
+    color: var(--text-primary);
+    background: transparent;
+  }
+  .theme-toggle:hover {
+    border: none;
+    color: var(--text-primary);
+    background: transparent;
+  }
+  .menu-button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  .header .menu {
+    display: none;
+    position: absolute;
+    grid-column: 1 / -1;
+    top: 100%;
+    left: -16px; /* desconta o espaço lateral da barra */
+    right: -12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 16px 16px;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    background: var(--bg-primary);
+    box-shadow: 0 14px 24px var(--shadow-color);
+  }
+  .header .menu.open {
+    display: grid;
+  }
+  .header .menu a {
+    padding: 13px 14px;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 15px;
+    color: var(--text-primary) !important;
+  }
+  .header .menu a.active {
+    border-color: var(--accent-primary);
+    color: var(--bg-primary) !important;
+    background: var(--accent-primary) !important;
+  }
+  .menu-marker {
+    display: none;
+  }
+
   .app-container {
     padding-bottom: 0;
   }
   .footer {
     position: relative;
     margin-top: 0;
-    padding: 20px 0 calc(16px + env(safe-area-inset-bottom));
+    padding: 16px 16px 20px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .footer-links {
+    gap: 0;
+  }
+  .footer-links a {
+    display: flex;
+    padding: 10px 6px;
   }
 }
 
-/* Celular: marca à esquerda, idioma e tema à direita, na mesma largura das abas */
-.header .header-brand {
+@media (max-width: 350px) {
+  .header .header-brand {
+    font-size: 13px;
+  }
+}
+
+/* Sem JavaScript, ou enquanto ele não chega: tudo visível e o menu aberto (ver index.html) */
+.plain .unlock {
   display: none;
 }
 
-@media (max-width: 760px) {
-  .header {
-    top: -48px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 8px;
-    padding: 8px 14px;
-  }
-  .header .header-brand {
-    display: block;
-    grid-column: 1;
-    grid-row: 1;
-    align-self: center;
-    justify-self: start;
-    padding: 6px 12px;
-    font-family: 'JetBrains Mono', Consolas, monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-primary) !important;
-    background: transparent !important;
-  }
-  .header-actions {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    gap: 8px;
-  }
-  .header .menu {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: stretch;
-    justify-content: space-between;
-  }
-  .language-toggle,
-  .theme-toggle {
-    box-sizing: border-box;
-    height: 34px;
-    border: 1px solid var(--border-color);
-    border-radius: 17px;
-    background: transparent;
-  }
-  .language-toggle {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 0 5px;
-  }
-  .language-toggle .flag-button {
-    padding: 3px;
-    border-width: 1.5px;
-  }
-  .theme-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    padding: 0;
-  }
-  .theme-toggle svg {
-    font-size: 14px;
-  }
+.plain .showcase-visual,
+.plain .showcase-text > * {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
-/* Seis abas: no celular elas dividem a largura da tela */
-@media (max-width: 760px) {
-  .header .menu a {
-    padding: 6px 5px;
-    font-size: clamp(9.5px, 2.75vw, 11.5px);
+/* O nome já está escrito quando as portas abrem, mesmo que o JavaScript demore */
+[data-prerendered] .decrypt-space {
+  visibility: visible;
+}
+
+[data-prerendered] .decrypt-typed,
+.plain [data-prerendered] .menu-button,
+.plain [data-prerendered] .theme-toggle,
+.plain [data-prerendered] .showcase-nav,
+.plain [data-prerendered] .showcase-next {
+  display: none;
+}
+
+@media (max-width: 900px), (max-height: 500px) {
+  .plain [data-prerendered] .header {
+    position: relative;
+    height: auto;
+  }
+  .plain [data-prerendered] .menu {
+    display: grid;
+    position: static;
+    grid-column: 1 / -1;
+    padding: 4px 0 12px;
+    border: none;
+    box-shadow: none;
   }
 }

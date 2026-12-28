@@ -29,7 +29,7 @@ export const LanguageProvider = ({ children }) => {
 
   // index.html reads this to send people who come back to the home page to their language
   useEffect(() => {
-    localStorage.setItem('language', language);
+    try { localStorage.setItem('language', language); } catch (e) { /* storage blocked */ }
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
   }, [language]);
 

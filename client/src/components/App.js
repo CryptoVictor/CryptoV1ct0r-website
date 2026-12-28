@@ -59,7 +59,7 @@ const AppContent = () => {
                 </Routes>
             </div>
             <footer className="footer">
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24, marginBottom: 8 }}>
+              <div className="footer-links">
                 {socials.map(([id, name, Icon]) => (
                   <a key={id} href={profile.links[id]} target="_blank" rel="me noopener noreferrer" title={name} aria-label={`${profile.name}, ${name}`}><Icon className="logo-social" size={16} /></a>
                 ))}

@@ -197,7 +197,7 @@ export const pageOf = pathname => {
   const language = languageOf(pathname);
   const path = basePath(pathname);
   const page = describe(path, language);
-  if (!page) return { language, path, found: false, title: `${texts[language].missing} – CryptoVictor`, colors: themeOf() };
+  if (!page) return { language, path, found: false, title: `${texts[language].missing} – CryptoVictor`, colors: homeColors };
 
   const url = absolute(localize(path, language));
   const home = absolute(localize('/', language));

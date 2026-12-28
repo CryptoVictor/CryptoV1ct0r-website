@@ -38,7 +38,7 @@ const createShowcaseScene = (items, scenes) => () => {
       fade.addColorStop(1, 'rgba(0,0,0,0.8)');
       ctx.fillStyle = fade;
     } else {
-      ctx.fillStyle = 'rgba(0,0,0,0.74)';
+      ctx.fillStyle = 'rgba(0,0,0,0.88)';
     }
     ctx.fillRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'source-over';
@@ -50,8 +50,9 @@ const createShowcaseScene = (items, scenes) => () => {
 // One full screen section per item; the whole site takes the colors of the one on screen.
 // Items need { id, title, dark, light }, and `scenes` the background animation of each id.
 // `heading` is the title of pages whose screens don't have an h1.
+// `paused` holds the background still.
 // `fade: false` keeps the animation at full strength behind the text.
-const Showcase = ({ items, scenes, label, heading, showCount = true, renderVisual, renderText }) => {
+const Showcase = ({ items, scenes, label, heading, showCount = true, paused, renderVisual, renderText }) => {
   const { isDarkMode } = useDarkMode();
   const { t } = useLanguage();
   const [active, setActive] = useState(0);
@@ -74,6 +75,10 @@ const Showcase = ({ items, scenes, label, heading, showCount = true, renderVisua
 
   // The active item is the one crossing the middle of the screen
   useEffect(() => {
+    if (!window.IntersectionObserver) {
+      document.documentElement.classList.add('plain'); // old browser: every item stays visible
+      return undefined;
+    }
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) setActive(sectionsRef.current.indexOf(entry.target));
@@ -92,7 +97,7 @@ const Showcase = ({ items, scenes, label, heading, showCount = true, renderVisua
 
   return (
     <div className="showcase">
-      <AnimatedCanvas createScene={createScene} theme={theme} />
+      <AnimatedCanvas createScene={createScene} theme={theme} paused={paused} />
       {heading && <h1 className="sr-only">{heading}</h1>}
 
       {items.length > 1 && (

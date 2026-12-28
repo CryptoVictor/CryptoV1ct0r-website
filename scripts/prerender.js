@@ -15,7 +15,7 @@ execFileSync(process.execPath, [
   '--target', 'node', '--out-dir', serverDir, '--public-url', '/', '--no-source-maps', '--log-level', '2'
 ], { cwd: root, stdio: 'inherit' });
 
-const { LANGUAGES, SITE, headTags, localize, pageOf, paths, render } = require(path.join(serverDir, 'server.js'));
+const { LANGUAGES, SITE, headTags, localize, opening, pageOf, paths, render } = require(path.join(serverDir, 'server.js'));
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 const fill = (html, mark, replacement) => {
@@ -30,9 +30,9 @@ const colorsOf = ({ dark, light }) => [['html:root', light], ['html:root.dark-mo
 
 const htmlOf = address => {
   const page = pageOf(address);
-  let html = template.replace(/<html lang="?[\w-]+"?>/, `<html lang="${page.language === 'pt' ? 'pt-BR' : 'en'}">`);
+  let html = template.replace(/<html lang="?[\w-]+"?/, `<html lang="${page.language === 'pt' ? 'pt-BR' : 'en'}"`);
   html = fill(html, '</head>', `${headTags(page)}\n<style>${colorsOf(page.colors)}</style></head>`);
-  html = fill(html, '<div id="root"></div>', `<div id="root" data-prerendered>${render(address)}</div>`);
+  html = fill(html, '<div id="root"></div>', `${page.path === '/' && page.found ? opening : ''}<div id="root" data-prerendered>${render(address)}</div>`);
 
   // The two builds name the images on their own; a mismatch would publish broken pages
   for (const [, file] of html.matchAll(/(?:src|href|content)="(?:https:\/\/cryptovictor\.dev)?(\/[^"/]+\.[0-9a-f]{8}\.\w+)"/g)) {

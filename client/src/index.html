@@ -1,18 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="plain">
     <head>
         <meta charset="UTF-8">
         <script>
+            // "plain" (index.css) shows everything without animations. It is on when there is no JavaScript,
+            // and comes back if the site's own script fails or takes too long to start.
             (function () {
+                var root = document.documentElement;
+                root.classList.remove('plain');
+                setTimeout(function () {
+                    var app = document.getElementById('root');
+                    if (!app || app.hasAttribute('data-prerendered')) root.classList.add('plain');
+                }, 3000);
                 try {
                     // The home page is in English; visitors who read Portuguese start at /pt
                     var fromSite = document.referrer.indexOf(location.origin) === 0;
                     var language = localStorage.getItem('language') || navigator.language || '';
-                    if (location.pathname === '/' && !fromSite && /^pt/i.test(language)) location.replace('/pt' + location.search + location.hash);
+                    if (location.pathname === '/' && !fromSite && /^pt/i.test(language)) {
+                        root.classList.add('leaving');
+                        location.replace('/pt' + location.search + location.hash);
+                    }
                     // Same rule as DarkModeContext, before the first paint
                     var saved = localStorage.getItem('darkMode');
                     var dark = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'true';
-                    if (dark) document.documentElement.classList.add('dark-mode');
+                    if (dark) root.classList.add('dark-mode');
                 } catch (e) {}
             })();
         </script>
@@ -22,7 +33,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8541593349472492"
      crossorigin="anonymous"></script>
-        <noscript><style>.unlock { display: none; } .showcase-visual, .showcase-text > * { opacity: 1 !important; transform: none !important; } .decrypt-space { visibility: visible !important; }</style></noscript>
     </head>
     <body>
         <div id="root"></div>

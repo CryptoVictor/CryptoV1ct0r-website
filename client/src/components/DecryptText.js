@@ -7,20 +7,21 @@ const TAIL = 3; // letters still encrypted next to the cursor
 
 const glyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
-// Types `text` once `start` is true: each letter shows up encrypted and then settles
-const DecryptText = ({ text, start }) => {
-  const [tick, setTick] = useState(0);
+// Types `text` once `start` is true: each letter shows up encrypted and then settles.
+// `instant` shows it ready
+const DecryptText = ({ text, start, instant = false }) => {
   const end = (text.length + TAIL) * TICKS_PER_LETTER;
+  const [tick, setTick] = useState(instant ? end : 0);
 
   useEffect(() => {
-    if (!start) return undefined;
+    if (!start || instant) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTick(end);
       return undefined;
     }
-    let count = 0;
+    const began = Date.now(); // by the clock, so a busy browser skips letters instead of falling behind
     const timer = setInterval(() => {
-      count += 1;
+      const count = Math.min(end, Math.floor((Date.now() - began) / TICK_MS));
       setTick(count);
       if (count >= end) clearInterval(timer);
     }, TICK_MS);
