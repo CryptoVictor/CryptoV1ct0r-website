@@ -20,8 +20,7 @@ I created it because I have always wanted a place to show my projects and share 
 - **Projects:** one page for all of them. The colors and the background of the whole site change with the project on screen.
 - **Publications:** my research, with an interactive demo of the attack described in the paper.
 - **Blog:** posts about books, hackathons and life, each one with its own scene.
-- **About me:** bio, prizes and awards.
-- **Experience:** jobs, education and volunteering.
+- **About me:** bio, prizes and awards, and a button to the experience page (jobs, education and volunteering).
 - **Everywhere:** English at the root and Portuguese under `/pt`, dark and light mode, phone layout, and still backgrounds for people who prefer reduced motion.
 
 ## Running it

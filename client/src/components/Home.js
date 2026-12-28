@@ -7,14 +7,12 @@ import Showcase from './Showcase';
 import { homeColors } from './homeColors';
 import profile from './profile';
 import { postPath } from '../routes';
-import experience from './experienceData';
 import projects from './projectsData';
 import publications from './publicationsData';
 import scenes from './homeScenes';
 import resumes from './resumes';
 
 const paper = publications[0];
-const jobs = experience.filter(({ entries }) => !entries);
 
 // State of the opening (Unlock.js), which the HTML plays before React arrives:
 // "closed", "unlocking" while the doors move, and then "unlocked". Other pages have none.
@@ -28,12 +26,6 @@ const createItems = t => [
     title: t.home,
     fade: false, // the scene already dims what sits behind the name
     ...homeColors
-  },
-  {
-    id: 'career',
-    title: t.experience,
-    dark: { bg: '#2e0f1a', text: '#fff2f4', muted: '#deb0ba', accent: '#ff8fa3' },
-    light: { bg: '#fae4e8', text: '#30101a', muted: '#74495a', accent: '#a8243f' }
   },
   {
     id: 'work',
@@ -77,19 +69,6 @@ const Home = () => {
 
   const visuals = {
     intro: () => null,
-    career: () => (
-      <ol className="showcase-visual home-career">
-        {jobs.map(({ id, title, logo, [language]: { role, period } }) => (
-          <li key={id}>
-            <Link to={`/experience#${id}`}>
-              <img src={logo} alt={`Logo ${title}`} width="200" height="200" />
-              <span><strong>{title}</strong>{role}</span>
-              <small>{period}</small>
-            </Link>
-          </li>
-        ))}
-      </ol>
-    ),
     work: () => (
       <div className="showcase-visual home-projects">
         {projects.map(({ id, title, image, plate, fit = 'contain' }) => (
@@ -117,13 +96,6 @@ const Home = () => {
         <p className="home-actions">
           <a className="paper-button outline" href={resume.file} download={resume.name} title={t.downloadResume}>{t.resume} <FaDownload size={12} /></a>
         </p>
-      </>
-    ),
-    career: () => (
-      <>
-        <h2 className="experience-title">{t.experience}</h2>
-        <p>{t.experienceIntro}</p>
-        <p className="home-actions"><Link className="paper-button" to="/experience">{t.seeExperience} <FaArrowRight size={12} /></Link></p>
       </>
     ),
     work: () => (

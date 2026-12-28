@@ -20,48 +20,6 @@ const intro = (ctx, w, h, t, c, a) => {
   universe.draw(ctx, t, dt, { ...c.universe, alpha: c.universe.alpha * a });
 };
 
-// Paths climbing across the page, with steps along them and lights going up
-const PATHS = 7;
-const career = (ctx, w, h, t, c, a) => {
-  const at = (i, u) => [
-    u * w * 1.1 - w * 0.05,
-    h * (0.62 + i * 0.13) - u * h * (0.62 + random(i + 2) * 0.25) + Math.sin(u * 5 + i * 1.3 + t * 0.25) * h * 0.045
-  ];
-  for (let i = 0; i < PATHS; i++) {
-    ctx.beginPath();
-    for (let k = 0; k <= 60; k++) {
-      const [x, y] = at(i, k / 60);
-      if (k) ctx.lineTo(x, y);
-      else ctx.moveTo(x, y);
-    }
-    ctx.strokeStyle = c.accent;
-    ctx.lineWidth = 1.4;
-    ctx.globalAlpha = a * 0.3;
-    ctx.stroke();
-
-    const light = (t * (0.05 + random(i) * 0.03) + random(i * 7 + 1)) % 1.15;
-    for (let k = 1; k < 9; k++) {
-      const u = (k + random(i * 11 + k) * 0.6) / 9;
-      const [x, y] = at(i, u);
-      const near = Math.max(0, 1 - Math.abs(light - u) * 14);
-      ctx.beginPath();
-      ctx.arc(x, y, 3 + near * 4, 0, TAU);
-      ctx.fillStyle = near > 0.3 ? c.text : c.accent;
-      ctx.globalAlpha = a * (0.4 + near * 0.5);
-      ctx.fill();
-    }
-    for (let k = 0; k < 14; k++) {
-      const u = light - k * 0.006;
-      if (u < 0 || u > 1) continue;
-      ctx.beginPath();
-      ctx.arc(...at(i, u), 2.6 * (1 - k / 14), 0, TAU);
-      ctx.fillStyle = c.text;
-      ctx.globalAlpha = a * 0.8 * (1 - k / 14);
-      ctx.fill();
-    }
-  }
-};
-
 // Passes through the background of every project
 const SCENE_SECONDS = 7;
 const reel = Object.values(projectScenes);
@@ -129,4 +87,4 @@ const writing = (ctx, w, h, t, c, a) => {
   }
 };
 
-export default { intro, career, work, research: publicationScenes['ghost-fields'], writing };
+export default { intro, work, research: publicationScenes['ghost-fields'], writing };

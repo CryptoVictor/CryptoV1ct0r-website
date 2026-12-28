@@ -113,7 +113,7 @@ const describe = (path, language) => {
     return { title: text.about[0], description: text.about[1], colors: about, image: profile.photo, og: 'profile', type: 'ProfilePage', extra: { mainEntity: { '@id': PERSON_ID } }, nodes: [person(language)] };
   }
   if (path === '/experience') {
-    return { title: text.experience[0], description: text.experience[1], colors: experience[0], type: 'WebPage', extra: { about: { '@id': PERSON_ID } }, nodes: [person(language)] };
+    return { title: text.experience[0], description: text.experience[1], colors: experience[0], parent: ['/about', t.about, t.experience], type: 'WebPage', extra: { about: { '@id': PERSON_ID } }, nodes: [person(language)] };
   }
   if (path === '/projects') {
     return { title: text.projects[0], description: text.projects[1], colors: projects[0], type: 'CollectionPage', extra: { mainEntity: list(projects, projectPath, 'title') } };

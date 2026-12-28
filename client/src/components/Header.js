@@ -10,6 +10,7 @@ const Header = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const { language, t } = useLanguage();
   const { pathname } = useLocation();
+  const inAbout = /\/experience\/?$/.test(pathname); // the experience page is part of About me
   const menuRef = useRef(null);
   const [marker, setMarker] = useState(null);
   const headerRef = useRef(null);
@@ -48,11 +49,10 @@ const Header = () => {
       <nav id="menu" className={`menu${isOpen ? ' open' : ''}`} ref={menuRef} onClick={() => setIsOpen(false)}>
         {marker && <span className="menu-marker" style={{ transform: `translateX(${marker.left}px)`, width: marker.width }} />}
         <NavLink className="normal-link" to="/" end>{t.home}</NavLink>
-        <NavLink className="normal-link" to="/experience">{t.experience}</NavLink>
         <NavLink className="normal-link" to="/projects">{t.projects}</NavLink>
         <NavLink className="normal-link" to="/publications">{t.publications}</NavLink>
         <NavLink className="normal-link" to="/blog">{t.blog}</NavLink>
-        <NavLink className="normal-link" to="/about">{t.about}</NavLink>
+        <NavLink className={({ isActive }) => `normal-link${isActive || inAbout ? ' active' : ''}`} to="/about">{t.about}</NavLink>
       </nav>
       <div className="header-actions">
         <LanguageToggle />
