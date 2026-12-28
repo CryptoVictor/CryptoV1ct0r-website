@@ -44,7 +44,8 @@ http.createServer((req, res) => {
     res.writeHead(redirect.statusCode, { Location: redirect.destination }).end();
     return;
   }
-  const file = fileOf(pathname);
-  res.writeHead(file ? 200 : 404, { 'Content-Type': TYPES[path.extname(file || '.html')] || 'application/octet-stream' });
-  fs.createReadStream(file || path.join(dist, '404.html')).pipe(res);
+  const found = fileOf(pathname);
+  const file = found || path.join(dist, '404.html');
+  res.writeHead(found ? 200 : 404, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
 }).listen(PORT, () => console.log(`listening at http://localhost:${PORT}`));
