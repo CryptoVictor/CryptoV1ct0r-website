@@ -36,6 +36,7 @@ npm start      # builds the site and serves it at http://localhost:3000
 | Command | What it does |
 |---|---|
 | `npm start` | Builds the site and starts a local server on port 3000 |
+| `npm run indexnow` | Tells Bing and other search engines about the published pages |
 | `npm run build` | Only builds, into `client/dist`, with one HTML file per page |
 | `npm run dev-client` | Parcel development server, rebuilds on every change |
 

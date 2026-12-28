@@ -7,6 +7,7 @@
     "dev": "npm run dev-client & nodemon scripts/serve.js",
     "build-client": "npm run clean && parcel build client/src/index.html --out-dir client/dist --public-url / && node scripts/prerender.js",
     "build": "npm run build-client",
+    "indexnow": "node scripts/indexnow.js",
     "dev-client": "npm run clean && parcel client/src/index.html --out-dir client/dist",
     "clean": "rm -rf .cache client/dist"
   },

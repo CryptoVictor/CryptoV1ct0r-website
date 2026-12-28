@@ -4,6 +4,7 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { KEY } = require('./indexnow');
 
 const root = path.join(__dirname, '..');
 const dist = path.join(root, 'client/dist');
@@ -66,6 +67,7 @@ ${alternates.map(([language, href]) => `    <xhtml:link rel="alternate" hreflang
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write(`${KEY}.txt`, KEY);
 write('ads.txt', 'google.com, pub-8541593349472492, DIRECT, f08c47fec0942fa0\n');
 
 console.log(`Wrote ${addresses.length} pages, 404.html, sitemap.xml, robots.txt and ads.txt`);
