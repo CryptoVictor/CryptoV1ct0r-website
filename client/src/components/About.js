@@ -1,12 +1,13 @@
 import React from 'react';
-import { FaMedal, FaTrophy } from 'react-icons/fa';
+import { FaGraduationCap, FaMedal, FaTrophy } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import Showcase from './Showcase';
 import about from './aboutData';
 import scenes from './aboutScenes';
-import personalImg from './personalImg';
+import profile from './profile';
 
 const items = [about];
+const icons = { trophy: FaTrophy, medal: FaMedal, admission: FaGraduationCap };
 
 const About = () => {
   const { language, t } = useLanguage();
@@ -17,22 +18,25 @@ const About = () => {
       items={items}
       scenes={scenes}
       label={t.about}
-      renderVisual={() => <img className="showcase-visual about-photo" src={personalImg} alt="Victor Garcia" />}
+      renderVisual={() => <img className="showcase-visual about-photo" src={profile.photo} alt={`${profile.name} (CryptoVictor)`} />}
       renderText={() => (
         <>
-          <h2 className="about-title">{about.title}</h2>
+          <h1 className="about-title">{about.title}</h1>
           {bio.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-          <h3 className="about-subtitle">{awardsTitle}</h3>
+          <h2 className="about-subtitle">{awardsTitle}</h2>
           <ul className="about-awards">
-            {awards.map(({ type, event, name, url }) => (
+            {awards.map(({ type, event, name, url }) => {
+              const Icon = icons[type];
+              return (
               <li key={event}>
-                {type === 'trophy' ? <FaTrophy /> : <FaMedal />}
+                <Icon />
                 <span>
                   {url ? <a href={url} target="_blank" rel="noopener noreferrer">{event}</a> : event}
                   <small>{name}</small>
                 </span>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </>
       )}

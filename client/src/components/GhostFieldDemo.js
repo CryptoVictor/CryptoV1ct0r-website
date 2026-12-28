@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FaEye, FaLock, FaRobot } from 'react-icons/fa';
+import { FaEye, FaLock, FaRobot } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const SWITCH_MS = 5000;
@@ -33,7 +33,7 @@ const texts = {
 const GhostFieldDemo = () => {
   const { language } = useLanguage();
   const [isAgent, setIsAgent] = useState(false);
-  const [auto, setAuto] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [auto, setAuto] = useState(() => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const text = texts[language];
 
   // Alternates by itself until the visitor picks a view

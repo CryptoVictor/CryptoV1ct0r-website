@@ -4,12 +4,13 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import App from './components/App';
 import './index.css';
 
+// React replaces the HTML of the build instead of hydrating it: the theme and the opening
+// depend on the visitor, so the two would never match.
 const domNode = document.getElementById('root');
-const root = createRoot(domNode);
+domNode.removeAttribute('data-prerendered');
 
-root.render
-(
-<Router>
+createRoot(domNode).render(
+  <Router>
     <App />
-</Router>
+  </Router>
 );

@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { FaChevronDown } from 'react-icons/fa';
+import { FaChevronDown } from './icons';
 import { useDarkMode } from '../contexts/DarkModeContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import AnimatedCanvas from './AnimatedCanvas';
@@ -49,8 +49,9 @@ const createShowcaseScene = (items, scenes) => () => {
 
 // One full screen section per item; the whole site takes the colors of the one on screen.
 // Items need { id, title, dark, light }, and `scenes` the background animation of each id.
+// `heading` is the title of pages whose screens don't have an h1.
 // `fade: false` keeps the animation at full strength behind the text.
-const Showcase = ({ items, scenes, label, showCount = true, renderVisual, renderText }) => {
+const Showcase = ({ items, scenes, label, heading, showCount = true, renderVisual, renderText }) => {
   const { isDarkMode } = useDarkMode();
   const { t } = useLanguage();
   const [active, setActive] = useState(0);
@@ -92,6 +93,7 @@ const Showcase = ({ items, scenes, label, showCount = true, renderVisual, render
   return (
     <div className="showcase">
       <AnimatedCanvas createScene={createScene} theme={theme} />
+      {heading && <h1 className="sr-only">{heading}</h1>}
 
       {items.length > 1 && (
         <nav className="showcase-nav" aria-label={label}>

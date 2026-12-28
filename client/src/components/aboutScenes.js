@@ -31,6 +31,11 @@ const about = (ctx, w, h, t, c, a) => {
   const r = (box.width / 2) * (w > 900 ? 1.5 : 1.34);
   const spin = t * 0.16;
 
+  // Beside the photo, the connections fade out before they reach the text
+  const text = w > 900 && document.querySelector('#about .showcase-text');
+  const edge = text ? text.getBoundingClientRect().left - 14 : Infinity;
+  const visible = px => Math.max(0, Math.min(1, (edge - px) / 50));
+
   const dot = (px, py, size, color, alpha) => {
     ctx.beginPath();
     ctx.arc(px, py, size, 0, TAU);
@@ -62,7 +67,7 @@ const about = (ctx, w, h, t, c, a) => {
     const [px, py, pz] = turn(point, spin);
     const light = Math.max(0, 1 - Math.abs(point[1] - band) * 4);
     const depth = (pz + 1) / 2;
-    dot(x + px * r, y + py * r, 0.8 + depth * 1.1 + light * 1.3, light > 0.4 ? c.text : c.accent, 0.22 + depth * 0.45 + light * 0.35);
+    dot(x + px * r, y + py * r, 0.8 + depth * 1.1 + light * 1.3, light > 0.4 ? c.text : c.accent, (0.22 + depth * 0.45 + light * 0.35) * visible(x + px * r));
   });
 
   // Connections flying from one place to another
@@ -81,18 +86,23 @@ const about = (ctx, w, h, t, c, a) => {
     };
     const head = Math.min(1, p * 1.6);
     const tail = Math.max(0, p * 1.6 - 0.6);
+    ctx.strokeStyle = c.text;
+    if (text) {
+      ctx.strokeStyle = ctx.createLinearGradient(edge - 50, 0, edge, 0);
+      ctx.strokeStyle.addColorStop(0, c.text);
+      ctx.strokeStyle.addColorStop(1, `${c.text}00`);
+    }
     ctx.beginPath();
     for (let k = 0; k <= STEPS; k++) {
       const [px, py] = mix(tail + (head - tail) * (k / STEPS));
       if (k) ctx.lineTo(px, py);
       else ctx.moveTo(px, py);
     }
-    ctx.strokeStyle = c.text;
     ctx.lineWidth = 1.4;
     ctx.globalAlpha = a * 0.6 * Math.sin(p * Math.PI);
     ctx.stroke();
     const [hx, hy] = mix(head);
-    dot(hx, hy, 2.8, c.text, 0.95 * Math.sin(p * Math.PI));
+    dot(hx, hy, 2.8, c.text, 0.95 * Math.sin(p * Math.PI) * visible(hx));
   }
 };
 

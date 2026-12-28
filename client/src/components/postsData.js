@@ -2,11 +2,12 @@
 const posts = [
   {
     id: "post-5",
+    slug: "end-of-2026-and-the-lord-of-time",
     title: "The End of 2026 and the Lord of Time",
     subtitle: "A thank you to 2026, and what I felt while reading \"O Senhor do Tempo\" (The Lord of Time) by Gabriel Risso de Britto.",
     date: "23/12/2026",
     author: "CryptoVictor",
-    image: "https://plum-atomic-lemur-391.mypinata.cloud/ipfs/bafkreidyfihz5uo3xozomfgj7wpy2jtqeot6467ppdaesipa77q4zwaxte",
+    image: require('./imgs/posts/post-5.jpg'),
     content: [
       `2026 is coming to an end, and all I can say is: what a surreal year. It was truly incredible to have lived it, with so many experiences, and I am really happy about all of it. I don't want to go on for too long. To be quite honest, I am writing this post mostly to thank this year and prepare the ground for 2027. Big things are coming, and whatever I feel like sharing, I will certainly share on this blog too. But to wrap up, I would like to give a brief view of what I felt while reading "O Senhor do Tempo" (The Lord of Time) by Gabriel Risso de Britto, founder of Instituto Aya Sol.`,
 
@@ -29,11 +30,12 @@ const posts = [
   },
   {
     id: "post-4",
+    slug: "meditations-marcus-aurelius",
     title: "Meditations by Marcus Aurelius – Reflections After Reading",
     subtitle: "Reflecting on how reading Meditations by Marcus Aurelius expanded my understanding of Stoicism, self-discipline, and the way we deal with adversity in everyday life.",
     date: "30/05/2026",
     author: "CryptoVictor",
-    image: "https://plum-atomic-lemur-391.mypinata.cloud/ipfs/bafkreibsiyiqytu6zuxj4chglpgjfrhns4aubrunssjw3vdwau3ezagbje",
+    image: require('./imgs/posts/post-4.jpg'),
     content: [
       `Continuing my series of reflections after finishing books, I have finally read one that had been on my list for years: Meditations by Marcus Aurelius. I have a lot to say about this one.`,
       
@@ -62,11 +64,12 @@ const posts = [
   },
   {
     id: "post-3",
+    slug: "a-brief-history-of-time",
     title: "A Brief History of Time – Reflections After Reading",
     subtitle: "Reflecting on how reading A Brief History of Time by Stephen Hawking reshaped my understanding of quantum mechanics, modern physics, and the search for a deeper explanation of the universe.",
     date: "03/04/2026",
     author: "CryptoVictor",
-    image: "https://plum-atomic-lemur-391.mypinata.cloud/ipfs/bafybeicnaonobsu7pw2uucarj5yz6bbhehwtopedhwfgwn2wwij7rqxobu",
+    image: require('./imgs/posts/post-3.jpg'),
     content: [
       `I just finished reading A Brief History of Time by Stephen Hawking and, regardless of the recent controversies involving Epstein, what an incredible book. I have always liked physics, but it is interesting how, after reading this book, I feel a bit more confident saying that I now have a better general understanding of physics. It introduced me to conceptual ideas that I had never imagined before.`,
       `One of the things I have been doing lately is watching a lot of content about quantum computing. Interestingly, the book helped answer one of the biggest questions I was never able to fully understand about the uncertainty principle. I used to think that superposition was something literal. In my mind, a particle in quantum superposition could literally exist in two places at the same time depending on the probability of being there. Now I understand that this is not really the correct interpretation. Superposition is treated algebraically within the mathematical framework of quantum mechanics. Since we cannot directly access all the information through measurement, physicists use the probabilities derived from the equations of quantum mechanics as the best description available.`,
@@ -80,11 +83,12 @@ const posts = [
   },
   {
     id: "post-2",
+    slug: "road-to-france-ethglobal-cannes-chiliz-paris",
     title: "My Road to France: Two Unforgettable Journeys at ETHGlobal Cannes and Chiliz Paris",
     subtitle: "A trip filled with learning, innovation, friendship, and inspiration in the Web3 universe.",
     date: "18/07/2025",
     author: "CryptoVictor",
-    image: "https://plum-atomic-lemur-391.mypinata.cloud/ipfs/bafybeihppoeecyu4wiardcx6twlu3xemckirmobulwj2po7k777bpp5o64",
+    image: require('./imgs/posts/post-2.jpg'),
     content: [
       `Participating in international hackathons has always been a dream of mine — and this time, it came true in a big way. I had the chance to travel to France and attend two incredible events: ETHGlobal Cannes and the Chiliz Hackathon Paris. Here's a recap of this unforgettable journey, which I proudly called "Road to France".`,
       `Even though I'm already experienced with hackathons, nothing could've prepared me for what I experienced in Cannes. Right from the start, I was thrilled to be selected among the Top 100 hackers to receive support from the Ethereum Foundation, which granted me a spot in a Hacker House — something I'm extremely grateful for.`,
@@ -109,6 +113,7 @@ const posts = [
   },
   {
     id: "post-1",
+    slug: "why-am-i-creating-a-blog",
     title: "Why am I creating a blog?",
     subtitle: "Exploring the journey behind this decision and how it connects to my passion for blockchain, AI, and the future of Web3 technology",
     date: "09/01/2025",

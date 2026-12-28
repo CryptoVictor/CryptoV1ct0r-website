@@ -1,27 +1,25 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { FaArrowRight, FaDownload } from 'react-icons/fa';
+import { Link } from './Link';
+import { FaArrowRight, FaDownload } from './icons';
 import { useDarkMode } from '../contexts/DarkModeContext';
 import { useLanguage, usePosts } from '../contexts/LanguageContext';
 import DecryptText from './DecryptText';
 import Unlock from './Unlock';
 import Showcase from './Showcase';
-import { PALETTES } from './Background';
+import { homeColors } from './homeColors';
+import profile from './profile';
+import { postPath } from '../routes';
+import experience from './experienceData';
 import projects from './projectsData';
 import publications from './publicationsData';
 import scenes from './homeScenes';
-import resumeEn from './docs/Victor_Garcia_Resume.pdf';
-import resumePt from './docs/Victor_Garcia_Curriculo.pdf';
-
-const resumes = {
-  en: { file: resumeEn, name: 'Victor_Garcia_Resume.pdf' },
-  pt: { file: resumePt, name: 'Victor_Garcia_Curriculo.pdf' }
-};
+import resumes from './resumes';
 
 const paper = publications[0];
+const jobs = experience.filter(({ entries }) => !entries);
 
 // The opening plays once per visit, and never for people who asked for less motion
-let opened = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let opened = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // One screen per part of the site, each with its own colors
 const createItems = t => [
@@ -29,8 +27,13 @@ const createItems = t => [
     id: 'intro',
     title: t.home,
     fade: false, // the scene already dims what sits behind the name
-    dark: { bg: '#0b0d22', text: '#f3f4ff', muted: '#b3b8df', accent: '#8f9bff', universe: PALETTES.dark },
-    light: { bg: '#eceefd', text: '#14183a', muted: '#4c5280', accent: '#3545f4', universe: PALETTES.light }
+    ...homeColors
+  },
+  {
+    id: 'career',
+    title: t.experience,
+    dark: { bg: '#2e0f1a', text: '#fff2f4', muted: '#deb0ba', accent: '#ff8fa3' },
+    light: { bg: '#fae4e8', text: '#30101a', muted: '#74495a', accent: '#a8243f' }
   },
   {
     id: 'work',
@@ -63,6 +66,19 @@ const Home = () => {
 
   const visuals = {
     intro: () => null,
+    career: () => (
+      <ol className="showcase-visual home-career">
+        {jobs.map(({ id, title, logo, [language]: { role, period } }) => (
+          <li key={id}>
+            <Link to={`/experience#${id}`}>
+              <img src={logo} alt={`Logo ${title}`} width="200" height="200" />
+              <span><strong>{title}</strong>{role}</span>
+              <small>{period}</small>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    ),
     work: () => (
       <div className="showcase-visual home-projects">
         {projects.map(({ id, title, image, plate, fit = 'contain' }) => (
@@ -75,7 +91,7 @@ const Home = () => {
     ),
     research: () => <paper.Visual />,
     writing: () => (
-      <Link to={`/${post.id}`} className="showcase-visual home-cover">
+      <Link to={postPath(post)} className="showcase-visual home-cover">
         <img src={post.image} alt={post.title} />
       </Link>
     )
@@ -86,10 +102,17 @@ const Home = () => {
       <>
         <p className="home-prompt" aria-hidden="true">$ whoami</p>
         <h1><DecryptText text="CryptoVictor" start={unlocked} /></h1>
-        <p className="home-mission">{t.mission}</p>
+        <p className="home-name">{profile.name}</p>
         <p className="home-actions">
           <a className="paper-button outline" href={resume.file} download={resume.name} title={t.downloadResume}>{t.resume} <FaDownload size={12} /></a>
         </p>
+      </>
+    ),
+    career: () => (
+      <>
+        <h2 className="experience-title">{t.experience}</h2>
+        <p>{t.experienceIntro}</p>
+        <p className="home-actions"><Link className="paper-button" to="/experience">{t.seeExperience} <FaArrowRight size={12} /></Link></p>
       </>
     ),
     work: () => (
@@ -113,7 +136,7 @@ const Home = () => {
         <h2 className="paper-title blog-title">{post.title}</h2>
         <p>{post.subtitle}</p>
         <p className="home-actions">
-          <Link className="paper-button" to={`/${post.id}`}>{t.readPost} <FaArrowRight size={12} /></Link>
+          <Link className="paper-button" to={postPath(post)}>{t.readPost} <FaArrowRight size={12} /></Link>
           <Link className="paper-button outline" to="/blog">{t.allPosts}</Link>
         </p>
       </>

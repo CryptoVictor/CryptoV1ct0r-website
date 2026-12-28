@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaLinkedin, FaGithub, FaInstagram, FaYoutube, FaGraduationCap } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaInstagram, FaYoutube, FaGraduationCap } from './icons';
 
 const Contact = () => (
   <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>

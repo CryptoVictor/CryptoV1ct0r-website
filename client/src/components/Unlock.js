@@ -9,6 +9,9 @@ const cipher = Array.from({ length: 1400 }, () => Math.floor(Math.random() * 256
 // Any click, key or scroll skips it. `onOpen` runs when the doors start to move.
 const Unlock = ({ colors, onOpen, onDone }) => {
   const [open, setOpen] = useState(false);
+  const [text, setText] = useState(''); // only in the browser, so the noise stays out of the HTML
+
+  useEffect(() => setText(cipher), []);
 
   useEffect(() => {
     if (open) {
@@ -32,8 +35,8 @@ const Unlock = ({ colors, onOpen, onDone }) => {
       style={{ '--door': colors.bg, '--ink': colors.text, '--metal': colors.accent }}
       aria-hidden="true"
     >
-      <div className="unlock-door left"><p>{cipher}</p></div>
-      <div className="unlock-door right"><p>{cipher.slice(1500)}{cipher}</p></div>
+      <div className="unlock-door left"><p>{text}</p></div>
+      <div className="unlock-door right"><p>{text.slice(1500)}{text}</p></div>
       <svg className="unlock-lock" viewBox="0 0 200 320">
         <g className="unlock-key">
           <path d="M94 172h12v84H94z" />

@@ -1,7 +1,26 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/post-1", "destination": "/blog/why-am-i-creating-a-blog", "statusCode": 301 },
+    { "source": "/post-2", "destination": "/blog/road-to-france-ethglobal-cannes-chiliz-paris", "statusCode": 301 },
+    { "source": "/post-3", "destination": "/blog/a-brief-history-of-time", "statusCode": 301 },
+    { "source": "/post-4", "destination": "/blog/meditations-marcus-aurelius", "statusCode": 301 },
+    { "source": "/post-5", "destination": "/blog/end-of-2026-and-the-lord-of-time", "statusCode": 301 }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.([0-9a-f]{8})\\.(png|jpg|jpeg|pdf)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
   ]
 }

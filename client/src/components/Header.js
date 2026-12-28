@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { FaMoon, FaSun } from 'react-icons/fa';
+import { useLocation } from 'react-router-dom';
+import { Link, NavLink } from './Link';
+import { FaMoon, FaSun } from './icons';
 import { useDarkMode } from '../contexts/DarkModeContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import LanguageToggle from './LanguageToggle';
@@ -30,9 +31,10 @@ const Header = () => {
       <nav className="menu" ref={menuRef}>
         {marker && <span className="menu-marker" style={{ transform: `translateX(${marker.left}px)`, width: marker.width }} />}
         <NavLink className="normal-link" to="/" end>{t.home}</NavLink>
+        <NavLink className="normal-link" to="/experience">{t.experience}</NavLink>
         <NavLink className="normal-link" to="/projects">{t.projects}</NavLink>
         <NavLink className="normal-link" to="/publications">{t.publications}</NavLink>
-        <NavLink className={({ isActive }) => `normal-link${isActive || pathname.startsWith('/post-') ? ' active' : ''}`} to="/blog">{t.blog}</NavLink>
+        <NavLink className="normal-link" to="/blog">{t.blog}</NavLink>
         <NavLink className="normal-link" to="/about">{t.about}</NavLink>
       </nav>
       <div className="header-actions">

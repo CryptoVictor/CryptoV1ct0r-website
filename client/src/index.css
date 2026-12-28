@@ -340,6 +340,16 @@ a:hover {
   transition: opacity 0.2s, border-color 0.2s;
 }
 
+.header a.flag-button {
+  padding: 3px;
+  border-radius: 6px;
+  background: transparent !important;
+}
+
+.header a.flag-button.active {
+  border: 2px solid var(--accent-primary) !important;
+}
+
 .flag-button svg {
   display: block;
   width: 28px;
@@ -951,5 +961,13 @@ a:hover {
   }
   .theme-toggle svg {
     font-size: 14px;
+  }
+}
+
+/* Seis abas: no celular elas dividem a largura da tela */
+@media (max-width: 760px) {
+  .header .menu a {
+    padding: 6px 5px;
+    font-size: clamp(9.5px, 2.75vw, 11.5px);
   }
 }

@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
+import { basePath, localize } from '../routes';
 
 const FlagBR = () => (
   <svg viewBox="0 0 28 20" aria-hidden="true">
@@ -29,21 +31,23 @@ const options = [
 ];
 
 const LanguageToggle = () => {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { pathname, hash } = useLocation();
 
   return (
     <div className="language-toggle" role="group" aria-label={t.language}>
       {options.map(({ code, label, Flag }) => (
-        <button
+        <Link
           key={code}
           className={`flag-button${language === code ? ' active' : ''}`}
-          onClick={() => setLanguage(code)}
+          to={localize(basePath(pathname), code) + hash}
+          hrefLang={code === 'pt' ? 'pt-BR' : 'en'}
           title={label}
           aria-label={label}
-          aria-pressed={language === code}
+          aria-current={language === code ? 'true' : undefined}
         >
           <Flag />
-        </button>
+        </Link>
       ))}
     </div>
   );
