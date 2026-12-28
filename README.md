@@ -35,7 +35,7 @@ npm start      # builds the site and serves it at http://localhost:3000
 
 | Command | What it does |
 |---|---|
-| `npm start` | Builds the site and starts the Express server on port 3000 |
+| `npm start` | Builds the site and starts a local server on port 3000 |
 | `npm run build` | Only builds, into `client/dist`, with one HTML file per page |
 | `npm run dev-client` | Parcel development server, rebuilds on every change |
 
@@ -45,7 +45,7 @@ The build ends with `scripts/prerender.js`, which writes the complete HTML of ev
 
 ## Stack
 
-React 18, React Router 6, Parcel 1, Express (local server) and Canvas 2D for the animations, with no animation library.
+React 18, React Router 6, Parcel 1 and Canvas 2D for the animations, with no animation library.
 
 ## Where things are
 

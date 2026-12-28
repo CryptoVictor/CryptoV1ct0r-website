@@ -1,10 +1,10 @@
 {
   "name": "pessoal",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "scripts/serve.js",
   "scripts": {
-    "start": "npm run build-client && node index.js",
-    "dev": "npm run dev-client & nodemon index.js",
+    "start": "npm run build-client && node scripts/serve.js",
+    "dev": "npm run dev-client & nodemon scripts/serve.js",
     "build-client": "npm run clean && parcel build client/src/index.html --out-dir client/dist --public-url / && node scripts/prerender.js",
     "build": "npm run build-client",
     "dev-client": "npm run clean && parcel client/src/index.html --out-dir client/dist",
@@ -15,7 +15,6 @@
   "license": "MIT",
   "description": "Site Pessoal",
   "dependencies": {
-    "express": "^4.21.2",
     "parcel-bundler": "^1.12.5",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
